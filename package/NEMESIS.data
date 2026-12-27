@@ -1,0 +1,28 @@
+[nemesis]
+version=1.2
+id=hybrid.coach
+name=Hybrid Coach
+type=application,service
+package-version=1.0.0
+favicon=icon.png
+short-desc=Hybrid gauge that floats over CarPlay and the car's own screens
+detailed-desc=Floats over CarPlay and the car's screens. Shows when you drive electric, what starts the engine, range, costs and a score per drive. Only reads the car, except the optional ambient lights. Eco and Smart show as one mode. Tested on a Canadian 2025 Elantra.
+changelog=First version
+os=CN7HEV*.CAN.*
+models=cn7hev*
+depends=""
+preuninstall=scripts/preun.sh
+postuninstall=scripts/postun.sh
+
+[service.0]
+name=recorder
+kind=sh
+path=svc/recorder.sh
+uid=root
+mode=restart
+
+[app.0]
+kind=apk
+path=app/HybridCoach.apk
+package=io.github.hybridcoach
+component=io.github.hybridcoach/.MainActivity
