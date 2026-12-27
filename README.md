@@ -21,6 +21,20 @@ It's free and installs from a USB stick through [NEMESIS](https://github.com/xwt
 
 ![All eight shapes](docs/6-shapes.png)
 
+## Your cabin lights join in
+
+![The cabin lights change with gas and electric](docs/9-lights.png)
+
+**Know if you're on gas or electric without looking at a screen.** The car's own ambient lights change colour as you drive, and glide from one to the next:
+
+![The lights gliding from electric to gas to charging](docs/10-lights-moving.gif)
+
+- **Driving:** one colour for electric, one for gas, one for slowing down
+- **Drive mode:** one colour for Eco and Smart, another for Sport
+- **Custom:** your own two colours, with styles like Fade, Pulse and Rainbow
+
+It's off until you turn it on, and your own colour comes back after the drive.
+
 ## Why you'll keep it
 
 ![Live on the car's screen](docs/3-hero.png)
@@ -42,7 +56,6 @@ It's free and installs from a USB stick through [NEMESIS](https://github.com/xwt
 ## And also
 
 - About 50 things to put on the gauges and cards, and four layouts
-- Ambient lights that follow gas, electric and braking (optional)
 - A soft tick before the engine starts, and a summary when you park (optional)
 - Three presets, to swap your whole setup with one tap
 - Save all your drives to USB as a file
@@ -73,6 +86,7 @@ You need [NEMESIS](https://github.com/xwtk/hmg_nemesis) on your car.
 - **It reads the car, it doesn't control it.** The only thing it can change is the ambient light colour, and only if you turn that on. Your own light settings come back after the drive.
 - **Your drives stay in your car.** The app has no internet access.
 - **To show the gauge at low speed too,** shift into reverse once with your foot on the brake. That's how it learns when to hide for the camera.
+- **The lights use the colours your car can show,** so a few look a bit different in the cabin than on the screen.
 - **Eco and Smart count as one mode,** because the car reports them as the same.
 - **Speed, distance and gas come from the car itself.** Anything marked "about" is an estimate that gets better as it learns your driving.
 - **Android Auto** is built in, but I use CarPlay, so tell me how it goes.
@@ -94,7 +108,7 @@ Open an [issue](../../issues) with a photo of the screen and I'll take a look.
 
 Built by [billyblur](https://github.com/billyblur) with Claude.
 
-*Pictures show the real app with example drives. The CarPlay, radio and map screens behind the gauge are drawings.*
+*Pictures show the real app with example drives. The CarPlay, radio and map screens behind the gauge are drawings, and so is the cabin, which comes from the app.*
 
 ## Disclaimer
 
