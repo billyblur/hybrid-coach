@@ -2,13 +2,11 @@
 
 # Hybrid Coach
 
-**A live gas and electric gauge that floats on top of everything: CarPlay, the radio, the car's own map.**
+**A live gas and electric gauge that floats over CarPlay, the radio and the car's own map.**
 
 Your Elantra Hybrid switches between gas and electric all day long, and the dash barely tells you why. This does. It shows what's moving the car right now, what makes the engine start, and what every drive really cost you.
 
-And you don't have to open an app to see it. It sits on whatever screen you're already using.
-
-It's free, it installs through [NEMESIS](https://github.com/xwtk/hmg_nemesis), and it looks like it belongs there.
+It's free and installs from a USB stick through [NEMESIS](https://github.com/xwtk/hmg_nemesis).
 
 ![The gauge over CarPlay, the radio and the car's map](docs/1-overlay.png)
 
@@ -31,7 +29,7 @@ It's free, it installs through [NEMESIS](https://github.com/xwtk/hmg_nemesis), a
 
 ![Why the engine came on](docs/5-engine.png)
 
-**It looks good doing it.** Twelve themes, each with its own animation when it changes. Four go with the car's own cluster and can follow your drive mode (the car reports Eco and Smart as the same mode, so those two count as one). Or pick two colours and build one nobody else has.
+**It looks good doing it.** Twelve themes, each with its own animation when it changes. Four go with the car's own cluster and can follow your drive mode. Or pick two colours and build one nobody else has.
 
 ![Themes changing](docs/8-themes-moving.gif)
 
@@ -47,57 +45,59 @@ It's free, it installs through [NEMESIS](https://github.com/xwtk/hmg_nemesis), a
 - Ambient lights that follow gas, electric and braking (optional)
 - A soft tick before the engine starts, and a summary when you park (optional)
 - Three presets, to swap your whole setup with one tap
+- Save all your drives to USB as a file
 - Kilometres or miles, L/100 km or mpg
 
-## Will it work in my car?
+## Compatibility
 
 | Car | |
 |---|---|
-| Elantra Hybrid 2025, Canada, Gen5W screen | Made for and tested on this one |
-| Other Elantra Hybrids with a Gen5W screen | Should work, not tested yet. Tell me how it goes |
-| Any other car | Not supported |
+| 2025 Elantra Hybrid, Canada | ✅ Tested. It's my own car |
+| Other Elantra Hybrids with the Gen5W screen | Should work. Not confirmed yet |
 
-You need NEMESIS on your car. Android Auto support is built in but hasn't been tried in a real car yet.
+Got it running on yours? Open an [issue](../../issues) with your car and year, and I'll add it to the list. It's made around how the Elantra Hybrid works, so it's only for that car.
 
 ## Install
 
+You need [NEMESIS](https://github.com/xwtk/hmg_nemesis) on your car.
+
 1. Download `hybrid.coach-USB.zip` from [Releases](../../releases).
-2. Unzip it onto a FAT32 USB stick, so `NEMESIS.data` is at the top.
+2. Unzip it onto a USB stick (FAT32).
 3. With the car on and in Park, plug it in and confirm.
 4. Open **Hybrid Coach** and drive.
 
-To show the gauge at low speed too, shift into reverse once with your foot on the brake. The app checks that your car reports reverse before it trusts it.
+**To uninstall,** use NEMESIS Manager like for any other package. That clears your drives too, so tap **Save to USB** in History first if you want to keep them. Updates keep everything.
 
-## Is it safe for my car?
+## Good to know
 
-- **It only reads,** with one exception: the ambient lights, if you turn them on. Your own light settings come back after the drive.
-- **It leaves the car's own software alone.** Nothing is written to `/system`, and there's no LivePatch. A small recorder runs as root, because the car's services don't answer normal apps.
-- **Nothing leaves your car.** The app has no internet access. "Compare the same trips" keeps where a drive starts and ends, only on the head unit, and it's off until you turn it on.
-- **It uninstalls like any other package,** from NEMESIS Manager. That deletes your drives and settings too, so save them to USB first if you want to keep them. Updates keep them.
-- It's a hobby project, not made or approved by Hyundai. You install it at your own risk. Set it up while parked.
+- **It reads the car, it doesn't control it.** The only thing it can change is the ambient light colour, and only if you turn that on. Your own light settings come back after the drive.
+- **Your drives stay in your car.** The app has no internet access.
+- **To show the gauge at low speed too,** shift into reverse once with your foot on the brake. That's how it learns when to hide for the camera.
+- **Eco and Smart count as one mode,** because the car reports them as the same.
+- **Speed, distance and gas come from the car itself.** Anything marked "about" is an estimate that gets better as it learns your driving.
+- **Android Auto** is built in, but I use CarPlay, so tell me how it goes.
 
-## How exact is it?
+## How it works
 
-Speed, distance and gas come from the car itself. Between the car's own gas updates, and for anything marked "about", it's a careful estimate. It gets better as it learns your driving.
+A small recorder listens to the hybrid system, speed, gear and climate through the car's own services, and the app draws it. The recorder runs with root access, because those services don't answer normal apps. It doesn't change any of the car's own files.
 
-## Something doesn't work?
+Want to build it yourself? See [BUILDING.md](BUILDING.md).
 
-Open an [issue](../../issues) and say which car and software version you have. A photo of the screen helps.
+## Something not right?
 
-## Build
+Open an [issue](../../issues) with a photo of the screen and I'll take a look.
 
-You need JDK 17, the Android SDK (platform 30, `aapt`, `zipalign`) and [D8](https://developer.android.com/tools/d8).
+## Credits
 
-```sh
-ANDROID_JAR=/path/to/android-30/android.jar D8_JAR=/path/to/d8.jar ./build.sh
-```
+- [NEMESIS](https://github.com/xwtk/hmg_nemesis) by xwtk, which makes all of this possible
+- [Light Studio](https://github.com/DeFlight/gen5w-light-studio) by DeFlight, for working out the ambient lights
 
-Without `KEYSTORE`, `KEY_ALIAS` and `KEY_PASS` it signs with a throwaway key.
-
-## Thanks
-
-[xwtk](https://github.com/xwtk) for NEMESIS, and [Light Studio](https://github.com/DeFlight/gen5w-light-studio) by DeFlight for working out the ambient lights.
+Built by [billyblur](https://github.com/billyblur) with Claude.
 
 *Pictures show the real app with example drives. The CarPlay, radio and map screens behind the gauge are drawings.*
 
-Built by [billyblur](https://github.com/billyblur) with Claude. [MIT licence](LICENSE)
+## Disclaimer
+
+Hybrid Coach is a personal project and isn't affiliated with Hyundai or Apple. Changing your car's head unit is at your own risk. Set things up while parked.
+
+[MIT licence](LICENSE)
